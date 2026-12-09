@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy / 隱私權政策 — Claude Vault</title>
+  <title>Privacy Policy / 隱私權政策 — LocalCraft Vault</title>
   <style>
     body {
       margin: 0; padding: 36px 20px;
@@ -24,43 +24,101 @@
 </head>
 <body>
   <main>
-    <a class="back" href="index.html">← 返回 Claude Vault 首頁 / Back to Home</a>
+    <a class="back" href="index.html">← 返回 LocalCraft 首頁 / Back to Home</a>
     <h1>Privacy Policy / 隱私權政策</h1>
-    <div class="meta">Effective Date / 生效日期：2026-12-06 ｜ Extension：Claude Vault</div>
+    <div class="meta">Effective Date / 生效日期：2026-12-09 ｜ Extension：LocalCraft Vault — Backup for Claude (v0.8.5)</div>
 
     <h2>English Version (For Chrome Web Store Review)</h2>
-    <p><strong>1. Zero Data Collection &amp; 100% Local Processing</strong><br />
-    Claude Vault is designed as a strictly local browser utility. We do <strong>not</strong> collect, transmit, store, sell, or share your Claude conversations, project instructions, knowledge files, cookies, authentication tokens, or browsing history on any developer-controlled or third-party server. All export, Markdown formatting, ZIP creation, and offline viewer generation happen entirely inside your local browser.</p>
+    <p><strong>1. No Data Collection &amp; Local Processing</strong><br />
+    LocalCraft Vault is a browser extension that works entirely inside your browser. It has no backend server, no user accounts and no analytics or tracking. We do <strong>not</strong> collect, receive, store, sell or share your Claude conversations, project instructions, knowledge documents, cookies, authentication tokens or browsing history. The only network requests the extension makes go to <code>claude.ai</code>, using your own signed-in session, to read your own data. Formatting to Markdown, ZIP creation, offline viewer generation and Cross-AI Bridge context packs are all produced locally on your device.</p>
 
-    <p><strong>2. Chrome Permissions &amp; Why They Are Needed</strong></p>
+    <p><strong>2. What Data Is Read and When</strong></p>
     <ul>
-      <li><code>host_permissions (https://claude.ai/*)</code> &amp; <code>scripting</code>: Used exclusively to read your own Claude projects, documents, and conversations via your active logged-in session when you trigger a backup or migration.</li>
-      <li><code>downloads</code>: Used exclusively to save your locally generated ZIP or JSON backup files to your computer.</li>
-      <li><code>storage</code>: Used to save your local extension settings, folder bookmarks, and scheduled backup preferences inside Chrome's local storage.</li>
-      <li><code>sidePanel</code> &amp; <code>tabs</code>: Used to display the extension side panel and locate your active <code>claude.ai</code> tab.</li>
-      <li><code>alarms</code>: Used only if you opt in to scheduled automatic local backups.</li>
+      <li>When you open the side panel, it connects to your open <code>claude.ai</code> tab right away and reads your organization list, your project list and, if claude.ai provides it, your 5-hour / 7-day usage figures. It reconnects automatically when a <code>claude.ai</code> tab is activated or finishes loading while the panel is open.</li>
+      <li>Conversation contents, project details and knowledge documents are read only when you start a backup, a Cross-AI Bridge action or the diagnostics test.</li>
+      <li>Backups contain project descriptions and custom instructions, knowledge documents (as text), conversations in Markdown, artifacts as separate files, the raw JSON returned by claude.ai, and an offline <code>viewer.html</code>. For files attached in chats, only the file name, file type and any extracted text that claude.ai provides are included; original binary files are not downloaded.</li>
+      <li>Backups are saved only where you choose: a ZIP file through Chrome's Save As dialog, or a local folder you pick. They are not encrypted by the extension, so please store them securely.</li>
     </ul>
 
-    <p><strong>3. Optional Pro License Validation</strong><br />
-    If you choose to purchase and activate a Pro license key, the extension sends only the license key string and an anonymous instance label to our payment/licensing provider (Lemon Squeezy) to verify license validity. No Claude account data or personal chats are ever included in that request.</p>
+    <p><strong>3. Chrome Permissions &amp; Why They Are Needed</strong></p>
+    <ul>
+      <li><code>host_permissions (https://claude.ai/*)</code> &amp; <code>scripting</code>: The extension runs a function packaged with the extension inside your <code>claude.ai</code> tab to call claude.ai's own web API with your existing session, and adds the folder organizer to <code>claude.ai</code> pages. It has no access to any other website.</li>
+      <li><code>tabs</code>: Used to find your open <code>claude.ai</code> tab, read its address and title to detect the project you have open, reconnect when that tab changes, and, for the Cross-AI Bridge, check open tab addresses for an existing ChatGPT, Gemini or Claude tab to switch to or open a new one. Tab addresses are not stored or sent anywhere.</li>
+      <li><code>downloads</code>: Used only to save files generated on your device (the backup ZIP and the Cross-AI Bridge <code>.md</code> context pack), with a Save As dialog.</li>
+      <li><code>storage</code>: Used only to keep the folder organizer's folders and saved links, and your last selected Claude organization, in Chrome's local storage on your device.</li>
+      <li><code>sidePanel</code>: Used to show the extension's interface in Chrome's side panel when you click the toolbar icon.</li>
+      <li>The extension does not use alarms, notifications, background scheduling or unattended capture.</li>
+    </ul>
 
-    <p><strong>4. Contact</strong><br />
+    <p><strong>4. Cross-AI Bridge: Clipboard &amp; Other AI Sites</strong><br />
+    When you click "Copy Context Pack &amp; Open Target AI", the extension builds a text pack from the project you selected (its instructions, knowledge documents and its 3 most recent chats), copies it to your clipboard, and opens or switches to a tab on <code>chatgpt.com</code>, <code>gemini.google.com</code> or <code>claude.ai</code>. You decide whether to paste it. The extension does not read, inject into or send anything to ChatGPT or Gemini pages; anything you paste there is governed by that service's own privacy policy. If copying fails, the pack is offered as a <code>.md</code> download instead. The "Copy Memory Export Prompt" button and "Copy Log" button also write text to your clipboard only when you click them. The extension never reads your clipboard.</p>
+
+    <p><strong>5. Folder Organizer on claude.ai</strong><br />
+    The extension adds a "Folders" button and drawer to <code>claude.ai</code> pages. When you click "Save Current Page", the page title, address, type (chat or project) and date are saved to your chosen folder. Folders and saved links are stored only in <code>chrome.storage.local</code> on your device.</p>
+
+    <p><strong>6. What Is Stored Locally</strong></p>
+    <ul>
+      <li><code>chrome.storage.local</code>: <code>claude_vault_folders_v1</code> (folder organizer folders and saved links) and <code>localcraft_last_org_v1</code> (last selected organization ID).</li>
+      <li>Side panel local storage: <code>localcraft_risk_ack_v1</code> (whether you dismissed the safety notice) and <code>localcraft-ui-language</code> (your interface language choice).</li>
+      <li>The extension does not store your conversations or project contents in the browser; they exist only in the backup files you save.</li>
+    </ul>
+
+    <p><strong>7. No Third Parties, No Remote Code</strong><br />
+    The extension contains no analytics, advertising or tracking code, loads no remote scripts, and sends no data to the developer or any third-party server.</p>
+
+    <p><strong>8. How to Delete Your Data</strong><br />
+    Removing the extension from <code>chrome://extensions</code> deletes all of its local storage, including folders and settings. You can also delete individual folders and saved links in the folder organizer at any time. Backup ZIP files, folders and <code>.md</code> files you saved are ordinary files on your computer; delete them as you would any other file.</p>
+
+    <p><strong>9. Contact</strong><br />
     If you have questions about this policy, please contact us via GitHub Issues or at <code>localcraft.tools@gmail.com</code>.</p>
 
-    <h2>繁體中文版</h2>
-    <p><strong>1. 零資料收集與 100% 本機處理</strong><br />
-    Claude Vault 為純本機運作的瀏覽器輔助工具。我們<strong>不會</strong>在任何開發者或第三方伺服器上收集、傳輸、儲存、販售或分享你的 Claude 對話紀錄、專案指令、知識庫檔案、Cookie 或瀏覽紀錄。所有匯出、格式轉換、ZIP 壓縮與離線檢視器產生皆完全於你的本機瀏覽器內完成。</p>
+    <p><em>LocalCraft Vault is an independent tool and is not made by or affiliated with Anthropic.</em></p>
 
-    <p><strong>2. 瀏覽器權限用途說明</strong></p>
+    <h2>繁體中文版</h2>
+    <p><strong>1. 不收集資料、全程本機處理</strong><br />
+    LocalCraft Vault 是完全在你的瀏覽器內運作的擴充功能，沒有後端伺服器、沒有使用者帳號，也沒有任何分析或追蹤。我們<strong>不會</strong>收集、接收、儲存、販售或分享你的 Claude 對話、專案指令、知識庫文件、Cookie、驗證權杖或瀏覽紀錄。本擴充功能唯一的網路請求是以你自己的登入工作階段向 <code>claude.ai</code> 讀取你自己的資料。Markdown 轉換、ZIP 打包、離線檢視器與「跨 AI 接力」脈絡包都在你的裝置上產生。</p>
+
+    <p><strong>2. 讀取哪些資料、何時讀取</strong></p>
     <ul>
-      <li><code>https://claude.ai/*</code> 與 <code>scripting</code>：僅在你主動執行備份或專案搬移時，透過你已登入的瀏覽器分頁本機讀取你自己的專案與對話資料。</li>
-      <li><code>downloads</code>：僅用於將本機打包完成的 ZIP 或 JSON 備份檔儲存至你的電腦。</li>
-      <li><code>storage</code>：僅用於在瀏覽器本機保存你的擴充功能設定、資料夾書籤與自動排程偏好。</li>
-      <li><code>sidePanel</code>、<code>tabs</code>、<code>alarms</code>：分別用於顯示側邊欄、偵測開啟中的 <code>claude.ai</code> 分頁，以及執行你主動啟用的定時本機備份。</li>
+      <li>開啟側邊欄時，會立即連線到你開啟中的 <code>claude.ai</code> 分頁，讀取組織清單、專案清單，以及（若 claude.ai 有提供）5 小時／7 天用量。側邊欄開啟期間，若 <code>claude.ai</code> 分頁被切換到前景或載入完成，會自動重新連線。</li>
+      <li>對話內容、專案詳細資料與知識庫文件，只在你開始備份、使用「跨 AI 接力」或執行診斷測試時才會讀取。</li>
+      <li>備份內容包括專案說明與自訂指令、知識庫文件（文字）、Markdown 對話、另存的 Artifacts 檔案、claude.ai 回傳的原始 JSON，以及離線 <code>viewer.html</code>。對話中的附件只包含檔名、類型，以及 claude.ai 有提供時的已擷取文字；不會下載原始二進位檔。</li>
+      <li>備份只會存放在你選擇的位置：透過 Chrome「另存新檔」對話框儲存的 ZIP，或你指定的本機資料夾。擴充功能不會加密備份檔，請自行妥善保管。</li>
     </ul>
 
-    <p><strong>3. 選用之 Pro 授權金鑰驗證</strong><br />
-    僅當你自行購買並輸入 Pro 授權金鑰時，擴充功能才會將「授權金鑰字串」傳送至金流授權商（Lemon Squeezy）驗證有效性，絕不包含任何 Claude 帳號或對話資料。</p>
+    <p><strong>3. 瀏覽器權限用途說明</strong></p>
+    <ul>
+      <li><code>https://claude.ai/*</code> 與 <code>scripting</code>：在你的 <code>claude.ai</code> 分頁中執行擴充功能內附的函式，以你現有的登入工作階段呼叫 claude.ai 自身的網頁 API；並在 <code>claude.ai</code> 頁面加入資料夾整理功能。本擴充功能無法存取其他網站。</li>
+      <li><code>tabs</code>：用來尋找你開啟中的 <code>claude.ai</code> 分頁、讀取其網址與標題以判斷目前開啟的專案、在分頁變動時重新連線；「跨 AI 接力」也會檢查開啟中分頁的網址，以切換到既有的 ChatGPT、Gemini 或 Claude 分頁，或開新分頁。分頁網址不會被儲存或傳送。</li>
+      <li><code>downloads</code>：僅用於儲存在你裝置上產生的檔案（備份 ZIP 與跨 AI 接力的 <code>.md</code> 脈絡包），並會跳出另存新檔對話框。</li>
+      <li><code>storage</code>：僅用於在本機保存資料夾整理的資料夾與已存連結，以及你上次選擇的 Claude 組織。</li>
+      <li><code>sidePanel</code>：點擊工具列圖示時，在 Chrome 側邊欄顯示擴充功能介面。</li>
+      <li>本擴充功能不使用定時鬧鐘、通知、背景排程或無人值守的擷取。</li>
+    </ul>
+
+    <p><strong>4. 跨 AI 接力：剪貼簿與其他 AI 網站</strong><br />
+    按下「複製脈絡包並開啟目標 AI」時，擴充功能會從你選擇的專案（專案指令、知識庫文件與最近 3 則對話）產生文字脈絡包並複製到剪貼簿，然後開啟或切換到 <code>chatgpt.com</code>、<code>gemini.google.com</code> 或 <code>claude.ai</code> 分頁，是否貼上由你決定。本擴充功能不會讀取、注入或傳送任何內容到 ChatGPT 或 Gemini 頁面；你貼上的內容適用該服務自己的隱私權政策。若複製失敗，會改為下載 <code>.md</code> 檔。「複製記憶匯出提示詞」與「複製紀錄」按鈕也只在你點擊時寫入剪貼簿。本擴充功能從不讀取你的剪貼簿。</p>
+
+    <p><strong>5. claude.ai 資料夾整理</strong><br />
+    本擴充功能會在 <code>claude.ai</code> 頁面加上「資料夾」按鈕與抽屜。按下「儲存目前頁面」時，會把頁面標題、網址、類型（對話或專案）與日期存入你選擇的資料夾。資料夾與已存連結只存在你裝置上的 <code>chrome.storage.local</code>。</p>
+
+    <p><strong>6. 本機儲存內容</strong></p>
+    <ul>
+      <li><code>chrome.storage.local</code>：<code>claude_vault_folders_v1</code>（資料夾整理的資料夾與已存連結）、<code>localcraft_last_org_v1</code>（上次選擇的組織 ID）。</li>
+      <li>側邊欄本機儲存（localStorage）：<code>localcraft_risk_ack_v1</code>（是否已關閉安全提示）、<code>localcraft-ui-language</code>（介面語言選擇）。</li>
+      <li>擴充功能不會在瀏覽器中保存你的對話或專案內容，這些內容只存在你自行儲存的備份檔中。</li>
+    </ul>
+
+    <p><strong>7. 無第三方、無遠端程式碼</strong><br />
+    本擴充功能不含任何分析、廣告或追蹤程式碼，不載入遠端腳本，也不會傳送任何資料給開發者或第三方伺服器。</p>
+
+    <p><strong>8. 如何刪除資料</strong><br />
+    在 <code>chrome://extensions</code> 移除本擴充功能，即會刪除其所有本機儲存資料（包括資料夾與設定）。你也可以隨時在資料夾整理中刪除個別資料夾或已存連結。你儲存的備份 ZIP、資料夾與 <code>.md</code> 檔是電腦上的一般檔案，可如同其他檔案自行刪除。</p>
+
+    <p><strong>9. 聯絡方式</strong><br />
+    如對本政策有任何疑問，請透過 GitHub Issues 或寄信至 <code>localcraft.tools@gmail.com</code> 與我們聯繫。</p>
+
+    <p><em>LocalCraft Vault 為獨立開發的工具，並非 Anthropic 出品，也與 Anthropic 無關聯。</em></p>
   </main>
 </body>
 </html>
